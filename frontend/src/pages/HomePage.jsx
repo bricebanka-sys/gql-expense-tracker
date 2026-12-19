@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Doughnut } from "react-chartjs-2";
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
 
@@ -5,37 +6,73 @@ import Cards from "../components/Cards";
 import TransactionForm from "../components/TransactionForm";
 
 import { MdLogout } from "react-icons/md";
-import { useMutation } from "@apollo/client";
+import { useMutation, useQuery } from "@apollo/client";
 import toast from "react-hot-toast";
 import { LOGOUT } from "../graphql/mutations/user.mutation";
-
+import { GET_TRANSACTION_STATISTICS } from "../graphql/queries/transaction.query";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 const HomePage = () => {
-	const chartData = {
-		labels: ["Saving", "Expense", "Investment"],
+	const { data } = useQuery(GET_TRANSACTION_STATISTICS);
+
+	const [logout, { loading }] = useMutation(LOGOUT, {
+		refetchQueries: ["GetAuthenticatedUser"],
+	});
+
+	const [chartData, setChartData] = useState({
+		labels: [],
 		datasets: [
 			{
-				label: "%",
-				data: [13, 8, 3],
-				backgroundColor: [
-					"rgba(52, 211, 153, 0.85)", // émeraude (Saving)
-					"rgba(244, 63, 94, 0.85)",  // rose corail sobre (Expense)
-					"rgba(34, 211, 238, 0.85)", // cyan (Investment)
-				],
-				borderColor: [
-					"rgba(52, 211, 153, 1)",
-					"rgba(244, 63, 94, 1)",
-					"rgba(34, 211, 238, 1)",
-				],
+				label: "",
+				data: [],
+				backgroundColor: [],
+				borderColor: [],
 				borderWidth: 1,
 				borderRadius: 30,
 				spacing: 10,
 				cutout: "72%",
 			},
 		],
-	};
+	});
+
+	useEffect(() => {
+		if (data?.categoryStatistics) {
+			const categories = data.categoryStatistics.map((stat) => stat.category);
+			const totalAmounts = data.categoryStatistics.map((stat) => stat.totalAmount);
+
+			const backgroundColors = [];
+			const borderColors = [];
+
+			categories.forEach((category) => {
+				const normalizedCategory = category?.toLowerCase();
+				if (normalizedCategory === "saving") {
+					backgroundColors.push("rgba(52, 211, 153, 0.85)"); // émeraude (Saving)
+					borderColors.push("rgba(52, 211, 153, 1)");
+				} else if (normalizedCategory === "expense") {
+					backgroundColors.push("rgba(244, 63, 94, 0.85)"); // rose corail sobre (Expense)
+					borderColors.push("rgba(244, 63, 94, 1)");
+				} else if (normalizedCategory === "investment") {
+					backgroundColors.push("rgba(34, 211, 238, 0.85)"); // cyan (Investment)
+					borderColors.push("rgba(34, 211, 238, 1)");
+				}
+			});
+
+			setChartData((prev) => ({
+				labels: categories.map(
+					(cat) => cat[0].toUpperCase() + cat.slice(1)
+				),
+				datasets: [
+					{
+						...prev.datasets[0],
+						data: totalAmounts,
+						backgroundColor: backgroundColors,
+						borderColor: borderColors,
+					},
+				],
+			}));
+		}
+	}, [data]);
 
 	const chartOptions = {
 		responsive: true,
@@ -54,13 +91,18 @@ const HomePage = () => {
 					},
 				},
 			},
-		},
-	};
 
-	// À l'intérieur du composant :
-	const [logout, { loading }] = useMutation(LOGOUT, {
-		refetchQueries: ["GetAuthenticatedUser"],
-	});
+			tooltip: {
+				callbacks: {
+					label: (context) => {
+						const value = context.parsed ?? 0;
+						return ` ${value.toLocaleString("fr-FR")} €`; // Affiche " 4000 €" au lieu de "€: 4000"
+					},
+				},
+			},
+		},
+
+	};
 
 	const handleLogout = async () => {
 		try {
@@ -70,7 +112,6 @@ const HomePage = () => {
 			toast.error(error.message);
 		}
 	};
-
 
 	return (
 		<div className='w-full min-h-[calc(100vh-14rem)] max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10 flex flex-col gap-6 sm:gap-8 lg:gap-10 items-center relative z-20'>
@@ -109,7 +150,13 @@ const HomePage = () => {
 					{/* Ligne lumineuse supérieure rappelant le Header */}
 					<div className='absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 to-cyan-400' />
 					<div className='w-full max-w-[240px] h-[240px] sm:max-w-[310px] sm:h-[310px] md:max-w-[350px] md:h-[350px] lg:max-w-[380px] lg:h-[380px]'>
-						<Doughnut data={chartData} options={chartOptions} />
+						{data?.categoryStatistics?.length > 0 ? (
+							<Doughnut data={chartData} options={chartOptions} />
+						) : (
+							<div className='w-full h-full flex items-center justify-center text-sm text-gray-400 text-center'>
+								No transaction data yet
+							</div>
+						)}
 					</div>
 				</div>
 

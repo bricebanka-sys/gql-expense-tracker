@@ -1,9 +1,20 @@
+import { useMutation } from "@apollo/client";
+import toast from "react-hot-toast";
+import { CREATE_TRANSACTION } from "../graphql/mutations/transaction.mutation";
+
+
 const TransactionForm = () => {
+
+	const [createTransaction, { loading }] = useMutation(CREATE_TRANSACTION, {
+		refetchQueries: ["GetTransactions", "GetTransactionStatistics"],
+	});
+
 	const handleSubmit = async (e) => {
 		e.preventDefault();
 
 		const form = e.target;
 		const formData = new FormData(form);
+
 		const transactionData = {
 			description: formData.get("description"),
 			paymentType: formData.get("paymentType"),
@@ -12,7 +23,14 @@ const TransactionForm = () => {
 			location: formData.get("location"),
 			date: formData.get("date"),
 		};
-		console.log("transactionData", transactionData);
+
+		try {
+			await createTransaction({ variables: { input: transactionData } });
+			form.reset();
+			toast.success("Transaction created successfully");
+		} catch (error) {
+			toast.error(error.message);
+		}
 	};
 
 	return (
@@ -170,8 +188,9 @@ const TransactionForm = () => {
 					<button
 						className='w-full py-3 px-4 rounded-lg font-semibold text-sm sm:text-base text-slate-950 bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-teal-400 focus:ring-offset-2 focus:ring-offset-black transition-all duration-200 disabled:opacity-70 disabled:cursor-not-allowed'
 						type='submit'
+						disabled={loading}
 					>
-						Add Transaction
+						{loading ? "Loading..." : "Add Transaction"}
 					</button>
 				</div>
 			</form>

@@ -1,6 +1,31 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import { useMutation, useQuery } from "@apollo/client";
+import toast from "react-hot-toast";
+import { UPDATE_TRANSACTION } from "../graphql/mutations/transaction.mutation";
+import { GET_TRANSACTION, GET_TRANSACTION_STATISTICS, GET_TRANSACTIONS } from "../graphql/queries/transaction.query.js";
+import TransactionFormSkeleton from "../components/skeletons/TransactionFormSkeleton.jsx";
+
 
 const TransactionPage = () => {
+
+	const { id } = useParams();
+	const navigate = useNavigate();
+
+	const { loading, data } = useQuery(GET_TRANSACTION, {
+    variables: { id: id },
+  });
+
+	const [updateTransaction, { loading: loadingUpdate }] = useMutation(
+    UPDATE_TRANSACTION,
+    {
+      refetchQueries: [
+				{ query: GET_TRANSACTION_STATISTICS },
+				{ query: GET_TRANSACTIONS },
+			],
+    }
+  );
+
 	const [formData, setFormData] = useState({
 		description: "",
 		paymentType: "",
@@ -10,10 +35,41 @@ const TransactionPage = () => {
 		date: "",
 	});
 
+	useEffect(() => {
+    if (data?.transaction) {
+      setFormData({
+        description: data.transaction.description,
+        paymentType: data.transaction.paymentType,
+        category: data.transaction.category,
+        amount: data.transaction.amount,
+        location: data.transaction.location,
+        date: new Date(+data.transaction.date).toISOString().substr(0, 10),
+      });
+    }
+  }, [data]);
+
+
+
 	const handleSubmit = async (e) => {
-		e.preventDefault();
-		console.log("formData", formData);
-	};
+    e.preventDefault();
+    const amount = parseFloat(formData.amount); // Convertit la chaîne HTML en nombre
+
+    try {
+      await updateTransaction({
+        variables: {
+          input: {
+            ...formData,
+            amount,
+            transactionId: id,
+          },
+        },
+      });
+      toast.success("Transaction updated successfully");
+			navigate("/"); // Redirection automatique vers la HomePage
+    } catch (error) {
+      toast.error(error.message || "Failed to update transaction");
+    }
+  };
 
 	const handleInputChange = (e) => {
 		const { name, value } = e.target;
@@ -23,7 +79,7 @@ const TransactionPage = () => {
 		}));
 	};
 
-	// if (loading) return <TransactionFormSkeleton />;
+	if (loading) return <TransactionFormSkeleton />;
 
 	return (
 		<div className='w-full min-h-[calc(100vh-14rem)] flex flex-col items-center justify-center py-8 sm:py-12 px-2 sm:px-4'>
@@ -197,8 +253,9 @@ const TransactionPage = () => {
 							<button
 								className='w-full py-3 px-4 rounded-lg font-semibold text-sm sm:text-base text-slate-950 bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-teal-400 focus:ring-offset-2 focus:ring-offset-black transition-all duration-200'
 								type='submit'
+								disabled={loadingUpdate}
 							>
-								Update Transaction
+								{loadingUpdate ? "Updating..." : "Update Transaction"}
 							</button>
 						</div>
 					</form>
