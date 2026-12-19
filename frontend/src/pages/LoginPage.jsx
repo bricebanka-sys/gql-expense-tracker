@@ -1,6 +1,10 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import InputField from "../components/InputField";
+import { useMutation } from "@apollo/client";
+import toast from "react-hot-toast";
+import { LOGIN } from "../graphql/mutations/user.mutation";
+
 
 const LoginPage = () => {
 	const [loginData, setLoginData] = useState({
@@ -16,9 +20,25 @@ const LoginPage = () => {
 		}));
 	};
 
-	const handleSubmit = (e) => {
+	const [login, { loading }] = useMutation(LOGIN, {
+		refetchQueries: ["GetAuthenticatedUser"],
+	});
+
+	const handleSubmit = async (e) => {
 		e.preventDefault();
-		console.log(loginData);
+		try {
+			if (!loginData.username || !loginData.password) {
+				return toast.error("Please fill in all fields");
+			}
+			await login({
+				variables: {
+					input: loginData,
+				},
+			});
+		} catch (error) {
+			console.error("Error logging in:", error);
+			toast.error(error.message);
+		}
 	};
 
 	return (
@@ -58,8 +78,10 @@ const LoginPage = () => {
 							<button
 								type='submit'
 								className='w-full py-2.5 sm:py-3 px-4 rounded-lg font-semibold text-sm sm:text-base text-slate-950 bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-teal-400 focus:ring-offset-2 focus:ring-offset-black transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed'
+
+								disabled={loading}
 							>
-								Login
+								{loading ? "Loading..." : "Login"}
 							</button>
 						</div>
 					</form>

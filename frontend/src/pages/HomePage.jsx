@@ -5,6 +5,10 @@ import Cards from "../components/Cards";
 import TransactionForm from "../components/TransactionForm";
 
 import { MdLogout } from "react-icons/md";
+import { useMutation } from "@apollo/client";
+import toast from "react-hot-toast";
+import { LOGOUT } from "../graphql/mutations/user.mutation";
+
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
@@ -53,11 +57,20 @@ const HomePage = () => {
 		},
 	};
 
-	const handleLogout = () => {
-		console.log("Logging out...");
+	// À l'intérieur du composant :
+	const [logout, { loading }] = useMutation(LOGOUT, {
+		refetchQueries: ["GetAuthenticatedUser"],
+	});
+
+	const handleLogout = async () => {
+		try {
+			await logout();
+		} catch (error) {
+			console.error("Error logging out:", error);
+			toast.error(error.message);
+		}
 	};
 
-	const loading = false;
 
 	return (
 		<div className='w-full min-h-[calc(100vh-14rem)] max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10 flex flex-col gap-6 sm:gap-8 lg:gap-10 items-center relative z-20'>
