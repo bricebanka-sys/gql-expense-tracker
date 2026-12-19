@@ -1,0 +1,116 @@
+import { Doughnut } from "react-chartjs-2";
+import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
+
+import Cards from "../components/Cards";
+import TransactionForm from "../components/TransactionForm";
+
+import { MdLogout } from "react-icons/md";
+
+ChartJS.register(ArcElement, Tooltip, Legend);
+
+const HomePage = () => {
+	const chartData = {
+		labels: ["Saving", "Expense", "Investment"],
+		datasets: [
+			{
+				label: "%",
+				data: [13, 8, 3],
+				backgroundColor: [
+					"rgba(52, 211, 153, 0.85)", // émeraude (Saving)
+					"rgba(244, 63, 94, 0.85)",  // rose corail sobre (Expense)
+					"rgba(34, 211, 238, 0.85)", // cyan (Investment)
+				],
+				borderColor: [
+					"rgba(52, 211, 153, 1)",
+					"rgba(244, 63, 94, 1)",
+					"rgba(34, 211, 238, 1)",
+				],
+				borderWidth: 1,
+				borderRadius: 30,
+				spacing: 10,
+				cutout: "72%",
+			},
+		],
+	};
+
+	const chartOptions = {
+		responsive: true,
+		maintainAspectRatio: false,
+		plugins: {
+			legend: {
+				position: "bottom",
+				labels: {
+					color: "#CBD5E1", // slate-300 lisible sur fond sombre
+					padding: 16,
+					usePointStyle: true,
+					pointStyle: "circle",
+					font: {
+						size: 12,
+						weight: "500",
+					},
+				},
+			},
+		},
+	};
+
+	const handleLogout = () => {
+		console.log("Logging out...");
+	};
+
+	const loading = false;
+
+	return (
+		<div className='w-full min-h-[calc(100vh-14rem)] max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10 flex flex-col gap-6 sm:gap-8 lg:gap-10 items-center relative z-20'>
+			{/* Barre supérieure : slogan + avatar + déconnexion */}
+			<div className='w-full flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-4 pb-4 border-b border-gray-800/80'>
+				<p className='text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-center sm:text-left relative z-50 bg-gradient-to-r from-white via-emerald-300 to-cyan-400 inline-block text-transparent bg-clip-text'>
+					Track Smarter. Spend Better.
+				</p>
+
+				<div className='flex items-center gap-3 shrink-0'>
+					<img
+						src={"https://tecdn.b-cdn.net/img/new/avatars/2.webp"}
+						className='w-9 h-9 sm:w-11 sm:h-11 rounded-full border-2 border-teal-400/70 object-cover cursor-pointer hover:border-cyan-300 transition-colors'
+						alt='Avatar'
+					/>
+					{!loading && (
+						<button
+							type='button'
+							onClick={handleLogout}
+							aria-label='Logout'
+							className='inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-gray-800 bg-black/60 text-gray-300 hover:text-teal-400 hover:border-teal-500/50 transition-all duration-200 cursor-pointer'
+						>
+							<MdLogout className='w-5 h-5' />
+						</button>
+					)}
+					{/* loading spinner */}
+					{loading && (
+						<div className='w-6 h-6 border-2 border-gray-700 border-t-teal-400 rounded-full animate-spin'></div>
+					)}
+				</div>
+			</div>
+
+			{/* Zone centrale : graphique Doughnut + formulaire */}
+			<div className='w-full grid grid-cols-1 lg:grid-cols-2 items-stretch gap-6 sm:gap-8'>
+				<div className='relative w-full flex justify-center items-center rounded-2xl border border-gray-800 bg-black/75 backdrop-blur-md shadow-2xl shadow-teal-950/30 p-4 sm:p-6 lg:p-8 overflow-hidden'>
+					{/* Ligne lumineuse supérieure rappelant le Header */}
+					<div className='absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 to-cyan-400' />
+					<div className='w-full max-w-[240px] h-[240px] sm:max-w-[310px] sm:h-[310px] md:max-w-[350px] md:h-[350px] lg:max-w-[380px] lg:h-[380px]'>
+						<Doughnut data={chartData} options={chartOptions} />
+					</div>
+				</div>
+
+				<div className='w-full flex justify-center items-center'>
+					<TransactionForm />
+				</div>
+			</div>
+
+			{/* Liste des cartes de transactions */}
+			<div className='w-full'>
+				<Cards />
+			</div>
+		</div>
+	);
+};
+
+export default HomePage;

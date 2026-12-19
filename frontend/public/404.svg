@@ -1,0 +1,84 @@
+<svg width="631" height="379" viewBox="0 0 631 379" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g clip-path="url(#clip0)">
+    
+    <ellipse cx="315.5" cy="322" rx="235" ry="20" fill="#0F172A" opacity="0.7" />
+
+    
+    <g opacity="0.9">
+      <path d="M90 322C82 288 76 266 64 240" stroke="#14B8A6" stroke-width="2" stroke-linecap="round" />
+      <ellipse cx="62" cy="236" rx="11" ry="15" transform="rotate(-25 62 236)" fill="#10B981" />
+      <ellipse cx="77" cy="264" rx="10" ry="13" transform="rotate(20 77 264)" fill="#2DD4BF" />
+      <ellipse cx="67" cy="292" rx="9" ry="12" transform="rotate(-20 67 292)" fill="#0D9488" />
+    </g>
+
+    
+    <g opacity="0.9">
+      <path d="M540 322C548 282 554 258 564 228" stroke="#14B8A6" stroke-width="2" stroke-linecap="round" />
+      <ellipse cx="566" cy="222" rx="12" ry="16" transform="rotate(25 566 222)" fill="#06B6D4" />
+      <ellipse cx="550" cy="256" rx="10" ry="13" transform="rotate(-22 550 256)" fill="#2DD4BF" />
+      <ellipse cx="562" cy="288" rx="9" ry="12" transform="rotate(20 562 288)" fill="#10B981" />
+    </g>
+
+    
+    <g>
+      <text x="148" y="296" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, sans-serif" font-size="250" font-weight="900" fill="url(#grad404)">4</text>
+      <text x="159" y="290" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, sans-serif" font-size="250" font-weight="900" fill="none" stroke="#67E8F9" stroke-width="1.5" opacity="0.7">4</text>
+    </g>
+
+    
+    <g>
+      
+      <ellipse cx="315.5" cy="206" rx="86" ry="104" fill="url(#glowZero)" opacity="0.25" />
+
+      
+      <ellipse cx="315.5" cy="206" rx="76" ry="102" fill="#0F172A" stroke="url(#grad404)" stroke-width="26" />
+      
+      <ellipse cx="325" cy="201" rx="76" ry="102" fill="none" stroke="#99F6E4" stroke-width="1.5" opacity="0.6" />
+
+      
+      <ellipse cx="315.5" cy="206" rx="58" ry="84" fill="#F8FAFC" />
+
+      
+      <ellipse cx="292" cy="186" rx="13" ry="18" fill="#0F172A" />
+      <circle cx="296" cy="179" r="5" fill="#FFFFFF" />
+      <ellipse cx="339" cy="186" rx="13" ry="18" fill="#0F172A" />
+      <circle cx="343" cy="179" r="5" fill="#FFFFFF" />
+
+      
+      <ellipse cx="277" cy="212" rx="7" ry="4" fill="#5EEAD4" opacity="0.6" />
+      <ellipse cx="354" cy="212" rx="7" ry="4" fill="#5EEAD4" opacity="0.6" />
+
+      
+      <ellipse cx="315.5" cy="228" rx="17" ry="13" fill="#0F172A" />
+      <ellipse cx="315.5" cy="222" rx="9" ry="4" fill="#FFFFFF" opacity="0.9" />
+    </g>
+
+    
+    <g>
+      <text x="483" y="296" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, sans-serif" font-size="250" font-weight="900" fill="url(#grad404)">4</text>
+      <text x="494" y="290" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, sans-serif" font-size="250" font-weight="900" fill="none" stroke="#67E8F9" stroke-width="1.5" opacity="0.7">4</text>
+    </g>
+
+    
+    <circle cx="220" cy="96" r="4" fill="#34D399" opacity="0.85" />
+    <circle cx="412" cy="84" r="3" fill="#22D3EE" opacity="0.85" />
+    <circle cx="315" cy="54" r="5" fill="#2DD4BF" opacity="0.6" />
+  </g>
+
+  <defs>
+    <linearGradient id="grad404" x1="80" y1="80" x2="550" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="50%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+
+    <radialGradient id="glowZero" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(315.5 206) rotate(90) scale(104 86)">
+      <stop stop-color="#2DD4BF" />
+      <stop offset="1" stop-color="#2DD4BF" stop-opacity="0" />
+    </radialGradient>
+
+    <clipPath id="clip0">
+      <rect width="631" height="379" fill="white" />
+    </clipPath>
+  </defs>
+</svg>
