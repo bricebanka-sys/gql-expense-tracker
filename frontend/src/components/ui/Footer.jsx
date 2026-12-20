@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaGithub, FaFacebook, FaInstagram, FaTiktok, FaGlobe } from "react-icons/fa";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -48,9 +48,9 @@ const Footer = () => {
           </Link>
         </nav>
 
-        <div className="flex items-center justify-center md:justify-end gap-3 sm:gap-4 text-lg">
+        <div className="flex flex-wrap items-center justify-center md:justify-end gap-2 sm:gap-3 md:gap-4 text-lg">
           <a
-            href="https://github.com"
+            href="https://github.com/bricebanka-sys"
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
@@ -59,13 +59,40 @@ const Footer = () => {
             <FaGithub />
           </a>
           <a
-            href="https://linkedin.com"
+            href="https://www.facebook.com/mesminvisiondigitalservices"
             target="_blank"
             rel="noreferrer"
-            aria-label="LinkedIn"
+            aria-label="Facebook"
             className="inline-flex items-center justify-center w-10 h-10 rounded-md hover:bg-gray-800/70 hover:text-white transition-colors"
           >
-            <FaLinkedin />
+            <FaFacebook />
+          </a>
+          <a
+            href="https://www.instagram.com/mesmin639"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Instagram"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-md hover:bg-gray-800/70 hover:text-white transition-colors"
+          >
+            <FaInstagram />
+          </a>
+          <a
+            href="https://tiktok.com/@mesminvision.digital"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="TikTok"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-md hover:bg-gray-800/70 hover:text-white transition-colors"
+          >
+            <FaTiktok />
+          </a>
+          <a
+            href="https://mesminvisionds.de"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Site web Mesma Vision DS"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-md hover:bg-gray-800/70 hover:text-white transition-colors"
+          >
+            <FaGlobe />
           </a>
         </div>
       </div>
