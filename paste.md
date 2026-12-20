@@ -508,7 +508,7 @@ const TransactionPage = () => {
 							id='location'
 							name='location'
 							type='text'
-							placeholder='New York'
+							placeholder='Wuppertal'
 							value={formData.location}
 							onChange={handleInputChange}
 						/>
@@ -907,7 +907,7 @@ const Card = ({ cardType }) => {
 				</p>
 				<p className='text-white flex items-center gap-1'>
 					<FaLocationDot />
-					Location: New York
+					Location: Wuppertal
 				</p>
 				<div className='flex justify-between items-center'>
 					<p className='text-xs text-black font-bold'>21 Sep, 2001</p>

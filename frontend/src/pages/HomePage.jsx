@@ -6,16 +6,19 @@ import Cards from "../components/Cards";
 import TransactionForm from "../components/TransactionForm";
 
 import { MdLogout } from "react-icons/md";
-import { useMutation, useQuery } from "@apollo/client";
+import { useMutation, useQuery, useApolloClient } from "@apollo/client";
 import toast from "react-hot-toast";
 import { LOGOUT } from "../graphql/mutations/user.mutation";
 import { GET_TRANSACTION_STATISTICS } from "../graphql/queries/transaction.query";
+import { GET_AUTHENTICATED_USER } from "../graphql/queries/user.query";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 const HomePage = () => {
 	const { data } = useQuery(GET_TRANSACTION_STATISTICS);
+	const { data: authUserData } = useQuery(GET_AUTHENTICATED_USER);
 
+	const client = useApolloClient(); //pour vider le cache proprement
 	const [logout, { loading }] = useMutation(LOGOUT, {
 		refetchQueries: ["GetAuthenticatedUser"],
 	});
@@ -107,6 +110,10 @@ const HomePage = () => {
 	const handleLogout = async () => {
 		try {
 			await logout();
+			// Vide complètement le cache Apollo (InMemoryCache) afin d'éviter
+			// d'afficher les données de l'utilisateur précédent après reconnexion
+			await client.clearStore();
+			window.location.href = "/login";
 		} catch (error) {
 			console.error("Error logging out:", error);
 			toast.error(error.message);
@@ -123,7 +130,7 @@ const HomePage = () => {
 
 				<div className='flex items-center gap-3 shrink-0'>
 					<img
-						src={"https://tecdn.b-cdn.net/img/new/avatars/2.webp"}
+						src={authUserData?.authUser?.profilePicture}
 						className='w-9 h-9 sm:w-11 sm:h-11 rounded-full border-2 border-teal-400/70 object-cover cursor-pointer hover:border-cyan-300 transition-colors'
 						alt='Avatar'
 					/>

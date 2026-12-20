@@ -45,7 +45,7 @@ const transactionResolver = {
       }));
     },
 
-    // TODO: Ajouter la requête categoryStatistics (statistiques par catégorie)
+   
   },
   Mutation: {
     createTransaction: async (_parent, { input }, context) => {
