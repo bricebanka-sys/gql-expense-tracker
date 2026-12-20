@@ -1,4 +1,5 @@
 import Transaction from "../models/transaction.model.js";
+import User from "../models/user.model.js";
 
 const transactionResolver = {
   Query: {
@@ -89,8 +90,18 @@ const transactionResolver = {
     },
   },
 
+  Transaction: {
+    user: async (parent) => {
+      try {
+        const user = await User.findById(parent.userId);
+        return user;
+      } catch (err) {
+        console.log("Error in transaction.user resolver:", err);
+        throw new Error(err.message || "Internal server error");
+      }
+    },
+  },
 
-  // TODO: Ajouter la relation Transaction/User (Transaction.user)
 };
 
 export default transactionResolver;

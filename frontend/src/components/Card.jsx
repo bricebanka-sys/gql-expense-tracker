@@ -17,7 +17,7 @@ const categoryColorMap = {
 	// Add more categories and corresponding color classes as needed
 };
 
-const Card = ({ transaction }) => {
+const Card = ({ transaction, authUser }) => {
 	const { category, amount, location, date, paymentType, description } =
     transaction;
 
@@ -100,9 +100,9 @@ const Card = ({ transaction }) => {
 						{formattedDate}
 					</p>
 					<img
-						src={"https://tecdn.b-cdn.net/img/new/avatars/2.webp"}
-						className='h-8 w-8 sm:h-9 sm:w-9 border-2 border-white/40 rounded-full object-cover'
-						alt='Avatar'
+						src={authUser?.profilePicture}
+						className='h-8 w-8 sm:h-9 sm:w-9 border-2 border-white/10 rounded-full object-cover'
+						alt='User avatar'
 					/>
 				</div>
 			</div>
